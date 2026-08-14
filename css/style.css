@@ -1,0 +1,39 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap');
+
+.winky-rough-title {
+  font-family: "Winky Rough", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: weight;
+  font-style: normal;
+  font-size: 30px;
+}
+
+body {
+    font-family: sans-serif;
+    text-align: center;
+    padding-top: 30px;
+    background-color: #282929;
+    color: #fff;
+}
+input {
+    width: 80px;
+}
+
+.card {
+    background-color: #4d4d4d;
+    color: #fff;
+    margin: 5px;
+
+}
+
+.card-header {
+    background-color: rgb(113, 133, 0);
+}
+
+.title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
