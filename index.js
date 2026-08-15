@@ -3,6 +3,7 @@ import { uIOhook, UiohookKey } from "uiohook-napi";
 import { mouse, straightTo, Point, Button, sleep } from "@nut-tree-fork/nut-js";
 import path from "path";
 import { fileURLToPath } from "url";
+import process from "process";
 
 let mainWindow;
 const __filename = fileURLToPath(import.meta.url);
@@ -92,20 +93,20 @@ ipcMain.handle("single:start", async (event, data) => {
     while (isRunning) {
       mouse.config.mouseSpeed = await getMouseSpeed(data);
       await mouse.move(straightTo(new Point(data.position.x, data.position.y)));
+      data.clickType === "left"
+      ? await mouse.click(Button.LEFT)
+      : await mouse.click(Button.RIGHT);
       await sleep(data.delay);
-      data.position.clickType === "left"
-        ? await mouse.click(Button.RIGHT)
-        : await mouse.click(Button.LEFT);
     }
   } else if (data.loopType === "cycle") {
     for (let i = 0; i < data.cycle; i++) {
       if (!isRunning) break;
       mouse.config.mouseSpeed = await getMouseSpeed(data);
       await mouse.move(straightTo(new Point(data.position.x, data.position.y)));
+      data.clickType === "left"
+      ? await mouse.click(Button.LEFT)
+      : await mouse.click(Button.RIGHT);
       await sleep(data.delay);
-      data.position.clickType === "left"
-        ? await mouse.click(Button.RIGHT)
-        : await mouse.click(Button.LEFT);
     }
     isRunning = false;
   } else if (data.loopType === "timer") {
@@ -116,9 +117,9 @@ ipcMain.handle("single:start", async (event, data) => {
       }
       mouse.config.mouseSpeed = await getMouseSpeed(data);
       await mouse.move(straightTo(new Point(data.position.x, data.position.y)));
-      data.position.clickType === "left"
-        ? await mouse.click(Button.RIGHT)
-        : await mouse.click(Button.LEFT);
+      data.clickType === "left"
+        ? await mouse.click(Button.LEFT)
+        : await mouse.click(Button.RIGHT);
     }, data.delay);
     setTimeout(
       () => {
@@ -133,18 +134,20 @@ ipcMain.handle("single:start", async (event, data) => {
 
 ipcMain.handle("multi:start", async (event, data) => {
   isRunning = true;
+  
   if (data.loopType === "infinity") {
     while (isRunning) {
       for (const record of data.records) {
         if (!isRunning) break;
+        console.log(record.clickType);
         mouse.config.mouseSpeed = await getMouseSpeed(record);
         await mouse.move(
           straightTo(new Point(record.position.x, record.position.y)),
         );
-        await sleep(record.delay);
         record.clickType === "left"
-          ? await mouse.click(Button.RIGHT)
-          : await mouse.click(Button.LEFT);
+        ? await mouse.click(Button.LEFT)
+        : await mouse.click(Button.RIGHT);
+        await sleep(record.delay);
       }
     }
   } else if (data.loopType === "cycle") {
@@ -156,10 +159,10 @@ ipcMain.handle("multi:start", async (event, data) => {
         await mouse.move(
           straightTo(new Point(record.position.x, record.position.y)),
         );
-        await sleep(record.delay);
         record.clickType === "left"
-          ? await mouse.click(Button.RIGHT)
-          : await mouse.click(Button.LEFT);
+        ? await mouse.click(Button.LEFT)
+        : await mouse.click(Button.RIGHT);
+        await sleep(record.delay);
       }
     }
   } else if (data.loopType === "timer") {
@@ -182,10 +185,10 @@ ipcMain.handle("multi:start", async (event, data) => {
         await mouse.move(
           straightTo(new Point(record.position.x, record.position.y)),
         );
-        await sleep(record.delay);
         record.clickType === "left"
-          ? await mouse.click(Button.RIGHT)
-          : await mouse.click(Button.LEFT);
+        ? await mouse.click(Button.LEFT)
+        : await mouse.click(Button.RIGHT);
+        await sleep(record.delay);
       }
     }
 
